@@ -15,10 +15,23 @@ public class ControladorNotas {
         this.vista = vista;
         this.docentes = new DocenteHilo[NUM_DOCENTES];
     }
+
     public void iniciarProceso() {
         for (int i = 0; i < NUM_DOCENTES; i++) {
             docentes[i] = new DocenteHilo(i + 1, NUM_ESTUDIANTES, NUM_NOTAS);
             docentes[i].start();
+        }
+
+        for (int i = 0; i < NUM_DOCENTES; i++) {
+            try {
+                docentes[i].join();
+            } catch (InterruptedException e) {
+                System.out.println("Error al esperar docente " + (i + 1));
+            }
+        }
+
+        for (int i = 0; i < NUM_DOCENTES; i++) {
+            vista.mostrarReporteDocente(docentes[i]);
         }
     }
 }
