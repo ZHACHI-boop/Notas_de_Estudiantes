@@ -23,5 +23,12 @@ public class VistaConsola {
             }
             System.out.printf("%-10.0f %-10s%n", est.getPromedio(), est.getEstado());
         }
+
+        System.out.println();
+        System.out.printf("Promedio total:   %.1f/100%n", docente.getPromedioTotalCurso());
+        System.out.printf("%% de Aprobados:   %.1f%%%n", docente.getPorcentajeAprobados());
+        System.out.printf("%% de Suspensos:   %.1f%%%n", docente.getPorcentajeSuspensos());
+        System.out.printf("%% de Reprobados:  %.1f%%%n", docente.getPorcentajeReprobados());
+        System.out.println("****************************************************************************************************");
     }
 }
