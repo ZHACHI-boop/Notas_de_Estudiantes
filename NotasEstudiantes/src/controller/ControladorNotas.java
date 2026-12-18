@@ -15,4 +15,10 @@ public class ControladorNotas {
         this.vista = vista;
         this.docentes = new DocenteHilo[NUM_DOCENTES];
     }
+    public void iniciarProceso() {
+        for (int i = 0; i < NUM_DOCENTES; i++) {
+            docentes[i] = new DocenteHilo(i + 1, NUM_ESTUDIANTES, NUM_NOTAS);
+            docentes[i].start();
+        }
+    }
 }
