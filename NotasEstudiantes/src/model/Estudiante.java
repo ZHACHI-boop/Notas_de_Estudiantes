@@ -34,6 +34,18 @@ public class Estudiante {
     }
 
     public void calcularPromedioYEstado() {
-    	
+        double suma = 0;
+        for (int i = 0; i < notas.length; i++) {
+            suma += notas[i];
+        }
+        this.promedio = suma;
+
+        if (this.promedio >= 70) {
+            this.estado = "APROBADO";
+        } else if (this.promedio >= 65) {
+            this.estado = "SUSPENSO";
+        } else {
+            this.estado = "REPROBADO";
+        }
     }
 }
